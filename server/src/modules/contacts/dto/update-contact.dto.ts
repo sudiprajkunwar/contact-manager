@@ -1,4 +1,9 @@
-import { IsMongoId, IsNotEmpty, IsNumberString, IsString } from 'class-validator';
+import {
+  IsMongoId,
+  IsNotEmpty,
+  IsNumberString,
+  IsString,
+} from 'class-validator';
 
 export class UpdateContactDto {
   @IsMongoId()

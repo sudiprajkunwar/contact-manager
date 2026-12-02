@@ -7,6 +7,12 @@ import { ContactsModule } from './modules/contacts/contacts.module';
 import { UsersModule } from './modules/users/users.module';
 
 @Module({
-  imports: [AppConfigModule, DatabaseModule, AuthModule, UsersModule, ContactsModule],
+  imports: [
+    AppConfigModule,
+    DatabaseModule,
+    AuthModule,
+    UsersModule,
+    ContactsModule,
+  ],
 })
 export class AppModule {}

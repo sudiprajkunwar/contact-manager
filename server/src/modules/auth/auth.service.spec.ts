@@ -49,7 +49,11 @@ describe('AuthService', () => {
     usersService.create.mockResolvedValue({
       _id: '1',
       email: 'john@example.com',
-      toObject: () => ({ _id: '1', email: 'john@example.com', password: 'hashed' }),
+      toObject: () => ({
+        _id: '1',
+        email: 'john@example.com',
+        password: 'hashed',
+      }),
     } as any);
 
     const result = await authService.signup({
@@ -58,7 +62,11 @@ describe('AuthService', () => {
       password: 'secret',
     });
 
-    expect(result).toEqual({ _id: '1', email: 'john@example.com', token: 'signed-token' });
+    expect(result).toEqual({
+      _id: '1',
+      email: 'john@example.com',
+      token: 'signed-token',
+    });
   });
 
   it('rejects signin with invalid credentials', async () => {
@@ -67,7 +75,10 @@ describe('AuthService', () => {
     } as any);
 
     await expect(
-      authService.signin({ email: 'john@example.com', password: 'wrong-password' }),
+      authService.signin({
+        email: 'john@example.com',
+        password: 'wrong-password',
+      }),
     ).rejects.toMatchObject({ response: { detail: 'Invalid Credentials' } });
   });
 });

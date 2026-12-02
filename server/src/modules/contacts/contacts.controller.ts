@@ -33,7 +33,9 @@ export class ContactsController {
   }
 
   @Get('fetch-contacts')
-  fetchContacts(@Query() query: FetchContactsDto): ReturnType<ContactsService['findAllByUser']> {
+  fetchContacts(
+    @Query() query: FetchContactsDto,
+  ): ReturnType<ContactsService['findAllByUser']> {
     return this.contactsService.findAllByUser(query.user_id);
   }
 

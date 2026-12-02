@@ -1,4 +1,8 @@
-import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 
@@ -38,7 +42,9 @@ export class ContactsService {
     return this.contactModel.find({ user_id: userId }).lean().exec();
   }
 
-  async setFavourite(dto: FavouriteContactDto): Promise<ContactDocument | null> {
+  async setFavourite(
+    dto: FavouriteContactDto,
+  ): Promise<ContactDocument | null> {
     const contact = await this.contactModel
       .findOne({ user_id: dto.user_id, _id: dto.contact_id })
       .exec();
@@ -48,7 +54,11 @@ export class ContactsService {
     }
 
     return this.contactModel
-      .findByIdAndUpdate(dto.contact_id, { favourite: dto.favourite }, { new: true })
+      .findByIdAndUpdate(
+        dto.contact_id,
+        { favourite: dto.favourite },
+        { new: true },
+      )
       .exec();
   }
 
